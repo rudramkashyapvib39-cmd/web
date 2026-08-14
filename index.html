@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRID — Daily Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-text">GRID</span>
+    </div>
+
+    <nav class="rail-nav">
+      <button class="nav-btn active" data-page="timetable">
+        <span class="nav-idx">01</span> Timetable
+      </button>
+      <button class="nav-btn" data-page="todo">
+        <span class="nav-idx">02</span> To&#8209;Do
+      </button>
+      <button class="nav-btn" data-page="log">
+        <span class="nav-idx">03</span> Log
+      </button>
+      <button class="nav-btn" data-page="habits">
+        <span class="nav-idx">04</span> Habits
+      </button>
+      <button class="nav-btn" data-page="goals">
+        <span class="nav-idx">05</span> Aim
+      </button>
+    </nav>
+
+    <div class="rail-clock" id="railClock">
+      <div class="clock-time" id="clockTime">--:--</div>
+      <div class="clock-date" id="clockDate">---</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ===================== TIMETABLE ===================== -->
+    <section class="page active" id="page-timetable">
+      <header class="page-head">
+        <div>
+          <h1>Timetable</h1>
+          <p class="page-sub">Your week, laid out by subject.</p>
+        </div>
+        <button class="btn btn-primary" id="openSubjectModal">+ Subject</button>
+      </header>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Subjects</h2>
+          <span class="mono dim" id="subjectCount">0 subjects</span>
+        </div>
+        <div class="chip-row" id="subjectChips"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Add a slot</h2>
+        </div>
+        <form class="form-row" id="slotForm">
+          <select id="slotSubject" required></select>
+          <select id="slotDay" required>
+            <option value="Mon">Mon</option>
+            <option value="Tue">Tue</option>
+            <option value="Wed">Wed</option>
+            <option value="Thu">Thu</option>
+            <option value="Fri">Fri</option>
+            <option value="Sat">Sat</option>
+            <option value="Sun">Sun</option>
+          </select>
+          <input type="time" id="slotStart" required>
+          <input type="time" id="slotEnd" required>
+          <button type="submit" class="btn btn-accent">Add slot</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Weekly grid</h2>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TO-DO ===================== -->
+    <section class="page" id="page-todo">
+      <header class="page-head">
+        <div>
+          <h1>To&#8209;Do</h1>
+          <p class="page-sub">What needs doing, and by when.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <form class="form-row" id="todoForm">
+          <input type="text" id="todoTitle" placeholder="Task" required>
+          <select id="todoSubject"><option value="">No subject</option></select>
+          <input type="date" id="todoDate" required>
+          <select id="todoPriority">
+            <option value="low">Low</option>
+            <option value="med" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn btn-accent">Add task</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tasks</h2>
+          <div class="seg" id="todoFilter">
+            <button class="seg-btn active" data-filter="all">All</button>
+            <button class="seg-btn" data-filter="today">Today</button>
+            <button class="seg-btn" data-filter="upcoming">Upcoming</button>
+            <button class="seg-btn" data-filter="done">Done</button>
+          </div>
+        </div>
+        <ul class="task-list" id="todoList"></ul>
+        <p class="empty-state" id="todoEmpty" hidden>Nothing here. Add a task above.</p>
+      </div>
+    </section>
+
+    <!-- ===================== LOG ===================== -->
+    <section class="page" id="page-log">
+      <header class="page-head">
+        <div>
+          <h1>Daily Log</h1>
+          <p class="page-sub">What actually happened today.</p>
+        </div>
+        <input type="date" id="logDate" class="mono">
+      </header>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Entry — <span class="mono" id="logDateLabel"></span></h2>
+          <span class="mono dim" id="logTaskSummary"></span>
+        </div>
+        <textarea id="logText" rows="10" placeholder="Log today's work — what you studied, built, ran, fixed..."></textarea>
+        <div class="form-actions">
+          <button class="btn btn-accent" id="saveLog">Save entry</button>
+          <span class="save-flag" id="logSaved">Saved</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Past entries</h2></div>
+        <ul class="log-history" id="logHistory"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== HABITS ===================== -->
+    <section class="page" id="page-habits">
+      <header class="page-head">
+        <div>
+          <h1>Habits</h1>
+          <p class="page-sub">Daily completion, tracked like a readout.</p>
+        </div>
+        <button class="btn btn-primary" id="openHabitModal">+ Habit</button>
+      </header>
+
+      <div class="panel scope-panel">
+        <div class="panel-head">
+          <h2>14&#8209;day completion</h2>
+          <span class="mono dim" id="habitAvg">— avg</span>
+        </div>
+        <canvas id="habitChart" height="160"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>This week</h2>
+        </div>
+        <div class="habit-table-wrap">
+          <table class="habit-table" id="habitTable"></table>
+        </div>
+        <p class="empty-state" id="habitEmpty" hidden>No habits yet. Add one to start tracking.</p>
+      </div>
+    </section>
+
+    <!-- ===================== GOALS ===================== -->
+    <section class="page" id="page-goals">
+      <header class="page-head">
+        <div>
+          <h1>Aim</h1>
+          <p class="page-sub">Daily, weekly, monthly — in that order.</p>
+        </div>
+      </header>
+
+      <div class="goal-columns">
+        <div class="goal-col" data-type="daily">
+          <div class="goal-col-head"><h2>Daily</h2></div>
+          <form class="goal-form" data-type="daily">
+            <input type="text" placeholder="Today's aim" required>
+            <button type="submit" class="btn btn-accent">+</button>
+          </form>
+          <ul class="goal-list" data-type="daily"></ul>
+        </div>
+        <div class="goal-col" data-type="weekly">
+          <div class="goal-col-head"><h2>Weekly</h2></div>
+          <form class="goal-form" data-type="weekly">
+            <input type="text" placeholder="This week's aim" required>
+            <button type="submit" class="btn btn-accent">+</button>
+          </form>
+          <ul class="goal-list" data-type="weekly"></ul>
+        </div>
+        <div class="goal-col" data-type="monthly">
+          <div class="goal-col-head"><h2>Monthly</h2></div>
+          <form class="goal-form" data-type="monthly">
+            <input type="text" placeholder="This month's aim" required>
+            <button type="submit" class="btn btn-accent">+</button>
+          </form>
+          <ul class="goal-list" data-type="monthly"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- SUBJECT MODAL -->
+<div class="modal-backdrop" id="subjectModal">
+  <div class="modal">
+    <h3>New subject</h3>
+    <form id="subjectForm">
+      <input type="text" id="subjectName" placeholder="Subject name" required>
+      <div class="color-row" id="colorRow"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="closeSubjectModal">Cancel</button>
+        <button type="submit" class="btn btn-accent">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HABIT MODAL -->
+<div class="modal-backdrop" id="habitModal">
+  <div class="modal">
+    <h3>New habit</h3>
+    <form id="habitForm">
+      <input type="text" id="habitName" placeholder="e.g. Run, German practice, DSA" required>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="closeHabitModal">Cancel</button>
+        <button type="submit" class="btn btn-accent">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
